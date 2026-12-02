@@ -7,6 +7,8 @@ import stockflow.dto.StockMovementCreateDTO;
 import stockflow.entities.StockMovement;
 import stockflow.services.StockMovementService;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/stock-movements")
 public class StockMovementController {
@@ -21,5 +23,10 @@ public class StockMovementController {
     @ResponseStatus(HttpStatus.CREATED)
     public StockMovement insert(@Valid @RequestBody StockMovementCreateDTO dto) {
         return service.insert(dto);
+    }
+
+    @GetMapping
+    public List<StockMovement> findAll(){
+        return service.findAll();
     }
 }

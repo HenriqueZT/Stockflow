@@ -1,5 +1,6 @@
 package stockflow.services;
 
+import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import stockflow.dto.StockMovementCreateDTO;
@@ -10,6 +11,7 @@ import stockflow.exceptions.InactiveProductException;
 import stockflow.repositories.StockMovementRepository;
 
 import java.time.Instant;
+import java.util.List;
 
 @Service
 public class StockMovementService {
@@ -43,4 +45,9 @@ public class StockMovementService {
 
         return repository.save(movement);
     }
+
+    public List<StockMovement> findAll(){
+        return repository.findAll();
+    }
+
 }
