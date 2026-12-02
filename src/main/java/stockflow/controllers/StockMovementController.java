@@ -1,6 +1,8 @@
 package stockflow.controllers;
 
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import stockflow.dto.StockMovementCreateDTO;
@@ -26,8 +28,8 @@ public class StockMovementController {
     }
 
     @GetMapping
-    public List<StockMovement> findAll(){
-        return service.findAll();
+    public Page<StockMovement> findAll(Pageable pageable){
+        return service.findAll(pageable);
     }
 
     @GetMapping("/product/{productId}")
