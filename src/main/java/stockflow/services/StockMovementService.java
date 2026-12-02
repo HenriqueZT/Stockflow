@@ -12,7 +12,6 @@ import stockflow.exceptions.InactiveProductException;
 import stockflow.repositories.StockMovementRepository;
 
 import java.time.Instant;
-import java.util.List;
 
 @Service
 public class StockMovementService {
@@ -51,7 +50,7 @@ public class StockMovementService {
         return repository.findAll(pageable);
     }
 
-    public List<StockMovement> findByProductId (Long productId) {
-        return repository.findByProductId(productId);
+    public Page<StockMovement> findByProductId (Long productId, Pageable pageable) {
+        return repository.findByProductId(productId, pageable);
     }
 }

@@ -1,12 +1,12 @@
 package stockflow.repositories;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import stockflow.entities.StockMovement;
 
-import java.util.List;
-
 public interface StockMovementRepository extends JpaRepository<StockMovement, Long> {
 
-    public List<StockMovement> findByProductId(Long productId);
+    public Page<StockMovement> findByProductId(Long productId, Pageable pageable);
 
 }

@@ -9,8 +9,6 @@ import stockflow.dto.StockMovementCreateDTO;
 import stockflow.entities.StockMovement;
 import stockflow.services.StockMovementService;
 
-import java.util.List;
-
 @RestController
 @RequestMapping("/stock-movements")
 public class StockMovementController {
@@ -33,7 +31,7 @@ public class StockMovementController {
     }
 
     @GetMapping("/product/{productId}")
-    public List<StockMovement> findByProductId(@PathVariable("productId") Long productId) {
-        return service.findByProductId(productId);
+    public Page<StockMovement> findByProductId(@PathVariable("productId") Long productId, Pageable pageable) {
+        return service.findByProductId(productId, pageable);
     }
 }
