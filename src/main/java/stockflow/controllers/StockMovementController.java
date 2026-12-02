@@ -29,4 +29,9 @@ public class StockMovementController {
     public List<StockMovement> findAll(){
         return service.findAll();
     }
+
+    @GetMapping("/product/{productId}")
+    public List<StockMovement> findByProductId(@PathVariable("productId") Long productId) {
+        return service.findByProductId(productId);
+    }
 }

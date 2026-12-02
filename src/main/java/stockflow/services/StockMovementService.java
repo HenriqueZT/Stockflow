@@ -1,6 +1,5 @@
 package stockflow.services;
 
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import stockflow.dto.StockMovementCreateDTO;
@@ -46,8 +45,11 @@ public class StockMovementService {
         return repository.save(movement);
     }
 
-    public List<StockMovement> findAll(){
+    public List<StockMovement> findAll() {
         return repository.findAll();
     }
 
+    public List<StockMovement> findByProductId (Long productId) {
+        return repository.findByProductId(productId);
+    }
 }
