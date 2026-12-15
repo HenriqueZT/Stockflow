@@ -6,7 +6,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import stockflow.dto.StockMovementCreateDTO;
-import stockflow.entities.StockMovement;
+import stockflow.dto.StockMovementResponseDTO;
 import stockflow.services.StockMovementService;
 
 @RestController
@@ -21,17 +21,17 @@ public class StockMovementController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public StockMovement insert(@Valid @RequestBody StockMovementCreateDTO dto) {
+    public StockMovementResponseDTO insert(@Valid @RequestBody StockMovementCreateDTO dto) {
         return service.insert(dto);
     }
 
     @GetMapping
-    public Page<StockMovement> findAll(Pageable pageable){
+    public Page<StockMovementResponseDTO> findAll(Pageable pageable){
         return service.findAll(pageable);
     }
 
     @GetMapping("/product/{productId}")
-    public Page<StockMovement> findByProductId(@PathVariable("productId") Long productId, Pageable pageable) {
+    public Page<StockMovementResponseDTO> findByProductId(@PathVariable("productId") Long productId, Pageable pageable) {
         return service.findByProductId(productId, pageable);
     }
 }

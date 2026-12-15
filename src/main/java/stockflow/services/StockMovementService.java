@@ -5,6 +5,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import stockflow.dto.StockMovementCreateDTO;
+import stockflow.dto.StockMovementResponseDTO;
 import stockflow.entities.Product;
 import stockflow.entities.StockMovement;
 import stockflow.entities.enums.MovementType;
@@ -25,7 +26,7 @@ public class StockMovementService {
     }
 
     @Transactional
-    public StockMovement insert(StockMovementCreateDTO dto) {
+    public StockMovementResponseDTO insert(StockMovementCreateDTO dto) {
         Product product = productService.findById(dto.getProductId());
 
         if(!product.isActive()) {
@@ -43,14 +44,25 @@ public class StockMovementService {
                 dto.getQuantity(),
                 Instant.now());
 
-        return repository.save(movement);
+        StockMovement savedMovement = repository.save(movement);
+        return toDTO(savedMovement);
     }
 
-    public Page<StockMovement> findAll(Pageable pageable) {
-        return repository.findAll(pageable);
+    public Page<StockMovementResponseDTO> findAll(Pageable pageable) {
+        return repository.findAll(pageable)
+                .map(movement -> toDTO(movement));
     }
 
-    public Page<StockMovement> findByProductId (Long productId, Pageable pageable) {
-        return repository.findByProductId(productId, pageable);
+    public Page<StockMovementResponseDTO> findByProductId (Long productId, Pageable pageable) {
+        return repository.findByProductId(productId, pageable)
+                .map(movement -> toDTO(movement));
+    }
+
+    private StockMovementResponseDTO toDTO (StockMovement movement){
+        return new StockMovementResponseDTO(movement.getId(),
+                movement.getProduct().getId(),
+                movement.getType(),
+                movement.getQuantity(),
+                movement.getMoment());
     }
 }
