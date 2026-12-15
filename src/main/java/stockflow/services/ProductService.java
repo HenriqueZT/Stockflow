@@ -2,6 +2,7 @@ package stockflow.services;
 
 import org.springframework.stereotype.Service;
 import stockflow.dto.ProductCreateDTO;
+import stockflow.dto.ProductResponseDTO;
 import stockflow.dto.ProductUpdateDTO;
 import stockflow.entities.Product;
 import stockflow.exceptions.DuplicateSkuException;
@@ -19,11 +20,17 @@ public class ProductService {
         this.repository = repository;
     }
 
-    public List<Product> findAll(Boolean active) {
+    public List<ProductResponseDTO> findAll(Boolean active) {
         if(active == null) {
-            return repository.findAll();
+            return repository.findAll()
+                    .stream()
+                    .map(product -> toDto(product))
+                    .toList();
         }
-        return repository.findByActive(active);
+        return repository.findByActive(active)
+                .stream()
+                .map(product -> toDto(product))
+                .toList();
     }
 
     public Product findById(Long id) {
@@ -31,7 +38,7 @@ public class ProductService {
                 .orElseThrow(() -> new ProductNotFoundException(id));
     }
 
-    public Product insert(ProductCreateDTO dto) {
+    public ProductResponseDTO insert(ProductCreateDTO dto) {
 
         if(repository.existsBySku(dto.getSku())) {
             throw new DuplicateSkuException(dto.getSku());
@@ -43,10 +50,12 @@ public class ProductService {
                 dto.getPrice(),
                 dto.getQuantity()
         );
-        return repository.save(product);
+
+        Product savedProduct = repository.save(product);
+        return toDto(savedProduct);
     }
 
-    public Product update(Long id, ProductUpdateDTO dto) {
+    public ProductResponseDTO update(Long id, ProductUpdateDTO dto) {
         Product product = findById(id);
 
         if(repository.existsBySkuAndIdNot(dto.getSku(), id)) {
@@ -57,7 +66,8 @@ public class ProductService {
         product.setSku(dto.getSku());
         product.setPrice(dto.getPrice());
 
-        return repository.save(product);
+        Product savedProduct = repository.save(product);
+        return toDto(savedProduct);
     }
 
     public void deactivate (Long id) {
@@ -65,5 +75,18 @@ public class ProductService {
         product.deactivate();
 
         repository.save(product);
+    }
+
+    private ProductResponseDTO toDto(Product product) {
+        return new ProductResponseDTO(product.getId(),
+                product.getName(),
+                product.getSku(),
+                product.getPrice(),
+                product.getQuantity(),
+                product.isActive());
+    }
+
+    public ProductResponseDTO findResponseById (Long id) {
+        return toDto(findById(id));
     }
 }
