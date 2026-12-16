@@ -19,6 +19,8 @@ public class Product {
     private BigDecimal price;
     private Integer quantity;
     private boolean active = true;
+    @Version
+    private Long version;
 
     public Product() {
     }
